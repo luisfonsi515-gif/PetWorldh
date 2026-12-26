@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetWorld — Sistem Informasi Manajemen PetShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header no-print">
+    <div class="container header-top">
+      <a href="#katalog" class="brand" id="brandHome">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="7.5" cy="9" r="2.2"></circle>
+            <circle cx="15.5" cy="7.5" r="2"></circle>
+            <circle cx="17.5" cy="13.5" r="1.8"></circle>
+            <path d="M9.8 17.5c-2 0-3.3-1.4-3.3-3.1 0-1.9 1.6-3.4 3.7-3.4s3.7 1.5 3.7 3.4c0 1.7-1.4 3.1-4.1 3.1Z">
+            </path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PetWorld</span>
+          <span class="brand-sub">Sistem Informasi Manajemen PetShop • Kelompok 6</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline" id="btnAuth">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span id="authLabel">Masuk</span>
+        </button>
+
+        <button type="button" class="btn-primary" id="btnCart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Keranjang</span>
+          <span class="cart-badge hidden" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container nav-wrap">
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-tab="katalog">Katalog Produk</button>
+        <button type="button" class="nav-tab" data-tab="grooming">Layanan Grooming</button>
+        <button type="button" class="nav-tab" data-tab="adopsi">Katalog Hewan</button>
+        <button type="button" class="nav-tab" data-tab="riwayat">Hewan &amp; Riwayat</button>
+        <button type="button" class="nav-tab" data-tab="supplier">Panel Supplier</button>
+        <button type="button" class="nav-tab" data-tab="admin">Panel Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content no-print">
+    <section id="view-katalog" class="tab-view active">
+      <div class="hero-card hero-banner-single">
+        <img class="hero-slide-img"
+          src="https://images.pexels.com/photos/16395150/pexels-photo-16395150/free-photo-of-dog-and-cat-sitting-together.jpeg?cs=tinysrgb&amp;dpr=1&amp;w=1920"
+          alt="Anjing dan kucing" loading="eager" referrerpolicy="no-referrer">
+        <div class="hero-copy">
+          <span class="hero-pill">Katalog Produk &bull; PetWorld</span>
+          <h1 class="hero-title">Belanja Kebutuhan Hewan dalam Satu Transaksi</h1>
+          <p class="hero-desc">
+            Pilih produk, cek ketersediaan stok secara real-time, lalu selesaikan pemesanan, verifikasi
+            pembayaran, dan cetak struk dalam satu alur.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="statTotalProduk">24</span>
+            <span class="stat-label">Total Produk</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statSiapDipesan">24</span>
+            <span class="stat-label">Siap Dipesan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input"
+              placeholder="Cari nama atau SKU produk (contoh: Royal Canin, PRD-001)..." autocomplete="off">
+          </div>
+
+          <div class="select-wrap">
+            <select id="animalFilter" class="filter-select" aria-label="Filter hewan">
+              <option value="Semua">Hewan: Semua</option>
+              <option value="Kucing">Hewan: Kucing</option>
+              <option value="Anjing">Hewan: Anjing</option>
+              <option value="Hamster">Hewan: Hamster</option>
+              <option value="Ular">Hewan: Ular</option>
+              <option value="Burung">Hewan: Burung</option>
+              <option value="Kucing & Anjing">Hewan: Kucing &amp; Anjing</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <div class="select-wrap">
+            <select id="sortSelect" class="filter-select" aria-label="Urutkan produk">
+              <option value="default">Urutkan: Default</option>
+              <option value="price-asc">Harga: Terendah</option>
+              <option value="price-desc">Harga: Tertinggi</option>
+              <option value="stock-desc">Stok: Terbanyak</option>
+              <option value="name-asc">Nama: A - Z</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="catalog-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="productEmpty">
+        <h3>Produk tidak ditemukan</h3>
+        <p>Coba ubah kata kunci pencarian, kategori, atau filter hewan.</p>
+        <button type="button" class="btn-outline" id="btnResetFilter">Reset Filter</button>
+      </div>
+    </section>
+
+    <section id="view-grooming" class="tab-view">
+      <div class="hero-card hero-compact">
+        <div class="hero-copy">
+          <span class="hero-pill">Reservasi Perawatan</span>
+          <h1 class="hero-title">Layanan Grooming Profesional</h1>
+          <p class="hero-desc">
+            Pilih paket perawatan sesuai kebutuhan anabul, tentukan jadwal kunjungan, lalu masukkan langsung ke
+            keranjang untuk pembayaran terpadu.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="statPaketGrooming">4</span>
+            <span class="stat-label">Paket Aktif</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statBookingAktif">0</span>
+            <span class="stat-label">Reservasi Saya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grooming-layout">
+        <div class="grooming-packages" id="groomingPackages"></div>
+        <div class="panel-card">
+          <h2 class="panel-title">Formulir Booking Grooming</h2>
+          <p class="panel-subtitle">Reservasi bisa langsung dibayar bersama produk di keranjang.</p>
+          <form id="groomingForm" class="stack-form">
+            <div class="form-group">
+              <label for="groomPackage">Pilih Paket</label>
+              <select id="groomPackage" required></select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="groomPetName">Nama Hewan</label>
+                <input type="text" id="groomPetName" placeholder="Contoh: Mochi" required>
+              </div>
+              <div class="form-group">
+                <label for="groomSpecies">Jenis Hewan</label>
+                <select id="groomSpecies" required>
+                  <option value="Kucing">Kucing</option>
+                  <option value="Anjing">Anjing</option>
+                  <option value="Hamster">Hamster</option>
+                  <option value="Ular">Ular</option>
+                  <option value="Burung">Burung</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="groomDate">Tanggal</label>
+                <input type="date" id="groomDate" required>
+              </div>
+              <div class="form-group">
+                <label for="groomTime">Sesi Waktu</label>
+                <select id="groomTime" required>
+                  <option value="09:00">09:00 WIB</option>
+                  <option value="11:00">11:00 WIB</option>
+                  <option value="13:30">13:30 WIB</option>
+                  <option value="15:30">15:30 WIB</option>
+                </select>
+              </div>
+            </div>
+            <div class="slot-status-bar available" id="groomSlotStatus">Memeriksa ketersediaan jadwal...</div>
+            <div class="form-group">
+              <label for="groomNotes">Catatan Khusus</label>
+              <textarea id="groomNotes" rows="3"
+                placeholder="Alergi sampo, sensitif di bagian telinga, dll."></textarea>
+            </div>
+            <div class="form-summary-line">
+              <span>Estimasi Biaya</span>
+              <strong id="groomEstimate">Rp 0</strong>
+            </div>
+            <button type="submit" class="btn-primary full-width">Tambahkan ke Keranjang</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-adopsi" class="tab-view">
+      <div class="hero-card hero-compact">
+        <div class="hero-copy">
+          <span class="hero-pill">Pemesanan Hewan</span>
+          <h1 class="hero-title">Katalog Hewan Peliharaan</h1>
+          <p class="hero-desc">
+            Pilih hewan yang tersedia (Kucing, Anjing, Hamster, Ular, Burung), tambahkan ke keranjang, lalu selesaikan
+            pemesanan hingga menerima nomor pesanan.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="statHewanAdopsi">25</span>
+            <span class="stat-label">Total Hewan</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statSiapAdopsi">25</span>
+            <span class="stat-label">Tersedia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-panel compact-filter">
+        <div class="category-pills" id="adoptFilterPills">
+          <button type="button" class="pill active" data-species="Semua">Semua</button>
+          <button type="button" class="pill" data-species="Kucing">Kucing</button>
+          <button type="button" class="pill" data-species="Anjing">Anjing</button>
+          <button type="button" class="pill" data-species="Hamster">Hamster</button>
+          <button type="button" class="pill" data-species="Ular">Ular</button>
+          <button type="button" class="pill" data-species="Burung">Burung</button>
+        </div>
+      </div>
+
+      <div class="adopt-grid" id="adoptGrid"></div>
+    </section>
+
+    <section id="view-riwayat" class="tab-view">
+      <div class="section-header-row">
+        <div>
+          <h1 class="page-heading">Hewan &amp; Riwayat</h1>
+          <p class="page-subheading">Kelola data hewan peliharaan Anda, pantau status pesanan (UC-04), jadwal grooming,
+            dan cetak ulang struk.</p>
+        </div>
+        <button type="button" class="btn-primary" id="btnAddPet">+ Tambah Hewan</button>
+      </div>
+
+      <div class="panel-card section-gap">
+        <div class="panel-head-inline">
+          <h2 class="panel-title">Daftar Hewan Peliharaan</h2>
+          <span class="muted-count" id="myPetsCount">0 hewan</span>
+        </div>
+        <div class="pet-cards-grid" id="myPetsGrid"></div>
+      </div>
+
+      <div class="panel-card section-gap">
+        <div class="panel-head-inline">
+          <h2 class="panel-title">Riwayat Transaksi &amp; Struk</h2>
+          <span class="muted-count" id="ordersCount">0 transaksi</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No. Struk</th>
+                <th>Tanggal</th>
+                <th>Item</th>
+                <th>Pembayaran</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head-inline">
+          <h2 class="panel-title">Riwayat Booking Grooming</h2>
+          <span class="muted-count" id="groomHistoryCount">0 booking</span>
+        </div>
+        <div id="groomHistoryList" class="mini-list"></div>
+      </div>
+    </section>
+
+    <section id="view-supplier" class="tab-view">
+      <div id="supplierLocked" class="panel-card locked-panel hidden">
+        <h2>Akses Panel Supplier Terbatas</h2>
+        <p>Masuk menggunakan akun Supplier untuk melihat Purchase Order (PO) dari Admin, melakukan konfirmasi pesanan,
+          dan mengirimkan informasi pengiriman barang.</p>
+        <div class="locked-actions">
+          <button type="button" class="btn-primary" id="btnQuickSupplierLogin">Masuk sebagai Supplier Demo</button>
+          <button type="button" class="btn-outline" id="btnOpenAuthFromSupplier">Buka Form Login</button>
+        </div>
+      </div>
+
+      <div id="supplierContent">
+        <div class="section-header-row">
+          <div>
+            <h1 class="page-heading">Panel Supplier PetWorld</h1>
+            <p class="page-subheading" id="supplierSubtitle">Konfirmasi Purchase Order (PO) masuk dan perbarui informasi
+              pengiriman barang.</p>
+          </div>
+        </div>
+
+        <div class="admin-kpi-grid" id="supplierKpis"></div>
+
+        <div class="panel-card">
+          <div class="panel-head-inline">
+            <h2 class="panel-title">Daftar Purchase Order (PO) Masuk</h2>
+            <span class="muted-count" id="supplierPoCount">0 PO</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. PO</th>
+                  <th>Tanggal PO</th>
+                  <th>Produk</th>
+                  <th>Jumlah</th>
+                  <th>Info Pengiriman</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="supplierPoBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="tab-view">
+      <div id="adminLocked" class="panel-card locked-panel hidden">
+        <h2>Akses Panel Admin Terbatas</h2>
+        <p>Masuk menggunakan akun Admin untuk mengelola data master (produk, hewan, layanan), transaksi, jadwal
+          grooming, PO supplier, pemeriksaan barang, dan laporan.</p>
+        <div class="locked-actions">
+          <button type="button" class="btn-primary" id="btnQuickAdminLogin">Masuk sebagai Admin Demo</button>
+          <button type="button" class="btn-outline" id="btnOpenAuthFromAdmin">Buka Form Login</button>
+        </div>
+      </div>
+
+      <div id="adminContent">
+        <div class="section-header-row">
+          <div>
+            <h1 class="page-heading">Panel Admin PetWorld</h1>
+            <p class="page-subheading">Kelola data master, verifikasi pembayaran, jadwal grooming, PO &amp; pemeriksaan
+              barang supplier, serta cetak laporan.</p>
+          </div>
+          <button type="button" class="btn-primary" id="btnAdminNewProduct">+ Tambah Produk</button>
+        </div>
+
+        <div class="admin-kpi-grid" id="adminKpis"></div>
+
+        <div class="subtab-bar" id="adminSubtabs">
+          <button type="button" class="subtab active" data-subtab="produk">Data Master</button>
+          <button type="button" class="subtab" data-subtab="transaksi">Transaksi &amp; Pesanan</button>
+          <button type="button" class="subtab" data-subtab="grooming">Jadwal Grooming</button>
+          <button type="button" class="subtab" data-subtab="supplier">Supplier &amp; PO</button>
+          <button type="button" class="subtab" data-subtab="laporan">Laporan</button>
+        </div>
+
+        <div id="admin-sub-produk" class="admin-subview panel-card">
+          <div class="master-toolbar">
+            <div class="master-switcher" id="masterSwitcher">
+              <button type="button" class="pill active" data-master="produk">Produk</button>
+              <button type="button" class="pill" data-master="hewan">Data Hewan</button>
+              <button type="button" class="pill" data-master="layanan">Layanan &amp; Harga</button>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="btnMasterAddContext">+ Tambah Data</button>
+          </div>
+
+          <div id="master-panel-produk" class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Berat</th>
+                  <th>Hewan</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+
+          <div id="master-panel-hewan" class="table-wrap hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Hewan</th>
+                  <th>Nama Hewan</th>
+                  <th>Jenis Hewan</th>
+                  <th>Usia</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminAdoptMasterBody"></tbody>
+            </table>
+          </div>
+
+          <div id="master-panel-layanan" class="table-wrap hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Jenis Layanan</th>
+                  <th>Durasi</th>
+                  <th>Harga</th>
+                  <th>Deskripsi / Cakupan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminGroomMasterBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-sub-transaksi" class="admin-subview panel-card hidden">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Struk / Bayar</th>
+                  <th>Pemesan</th>
+                  <th>Tanggal</th>
+                  <th>Metode</th>
+                  <th>Total</th>
+                  <th>Bukti</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-sub-grooming" class="admin-subview panel-card hidden">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Pelanggan</th>
+                  <th>Hewan</th>
+                  <th>Paket</th>
+                  <th>Jadwal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminGroomingBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-sub-supplier" class="admin-subview panel-card hidden">
+          <div class="panel-head-inline">
+            <div>
+              <h2 class="panel-title">Purchase Order (PO) &amp; Penerimaan Barang Supplier</h2>
+              <p class="panel-subtitle" style="margin-bottom:0;">Stok produk hanya bertambah otomatis setelah hasil
+                pemeriksaan berstatus <strong>Layak</strong>.</p>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="btnAdminNewPo">+ Buat PO Supplier</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. PO</th>
+                  <th>Supplier</th>
+                  <th>Produk</th>
+                  <th>Qty</th>
+                  <th>Info Kirim</th>
+                  <th>Status &amp; Inspeksi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminPoBody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:24px;">
+            <div class="panel-head-inline">
+              <h3 class="panel-title" style="font-size:0.98rem;">Log Audit Pemeriksaan Kelayakan Barang</h3>
+              <span class="muted-count" id="inspectionLogCount">0 log</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID Log</th>
+                    <th>No. PO</th>
+                    <th>Produk</th>
+                    <th>Qty</th>
+                    <th>Hasil</th>
+                    <th>Tanggal</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="adminInspectionBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-sub-laporan" class="admin-subview panel-card hidden">
+          <div class="report-toolbar">
+            <div class="master-switcher" id="reportTypeSwitcher">
+              <button type="button" class="pill active" data-report="stok">Laporan Stok</button>
+              <button type="button" class="pill" data-report="penjualan">Laporan Penjualan</button>
+              <button type="button" class="pill" data-report="layanan">Laporan Layanan</button>
+            </div>
+            <div class="table-actions">
+              <button type="button" class="btn-outline btn-sm" id="btnDownloadReportCsv">Unduh CSV</button>
+              <button type="button" class="btn-primary btn-sm" id="btnPrintReport">Cetak Laporan</button>
+            </div>
+          </div>
+          <div class="report-summary-cards" id="reportSummaryCards"></div>
+          <div class="table-wrap" id="reportTableContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#katalog" class="brand footer-brand" data-footer-tab="katalog">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="7.5" cy="9" r="2.2"></circle>
+              <circle cx="15.5" cy="7.5" r="2"></circle>
+              <circle cx="17.5" cy="13.5" r="1.8"></circle>
+              <path d="M9.8 17.5c-2 0-3.3-1.4-3.3-3.1 0-1.9 1.6-3.4 3.7-3.4s3.7 1.5 3.7 3.4c0 1.7-1.4 3.1-4.1 3.1Z">
+              </path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">PetWorld</span>
+            <span class="brand-sub">Sistem Informasi Manajemen PetShop &amp; Grooming</span>
+          </div>
+        </a>
+        <strong class="footer-org">Kelompok 6 • S1 Teknologi Informasi</strong>
+        <p class="footer-address">
+          Universitas Telkom, Jl. Telekomunikasi No. 1, Terusan Buahbatu, Bandung, Jawa Barat 40257
+        </p>
+        <p class="footer-desc">
+          Platform terpadu pemesanan produk, layanan grooming, pemesanan hewan, pembayaran QRIS/VA otomatis, serta
+          manajemen stok supplier &amp; laporan sesuai rancangan UML.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Layanan</h3>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-tab="katalog">Katalog Produk</button></li>
+          <li><button type="button" data-footer-tab="grooming">Layanan Grooming</button></li>
+          <li><button type="button" data-footer-tab="adopsi">Katalog Hewan</button></li>
+          <li><button type="button" data-footer-tab="riwayat">Hewan &amp; Riwayat</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Aktor &amp; Akses</h3>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-action="auth">Masuk / Akun Demo</button></li>
+          <li><button type="button" data-footer-action="cart">Keranjang Belanja</button></li>
+          <li><button type="button" data-footer-tab="supplier">Panel Supplier</button></li>
+          <li><button type="button" data-footer-tab="admin">Panel Admin</button></li>
+          <li><button type="button" data-footer-action="laporan">Laporan &amp; Audit</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Hewan &amp; Produk</h3>
+        <ul class="footer-links">
+          <li><button type="button" data-footer-animal="Kucing">Kucing</button></li>
+          <li><button type="button" data-footer-animal="Anjing">Anjing</button></li>
+          <li><button type="button" data-footer-animal="Hamster">Hamster</button></li>
+          <li><button type="button" data-footer-animal="Ular">Ular</button></li>
+          <li><button type="button" data-footer-animal="Burung">Burung</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Kami Melayani</h3>
+        <ul class="footer-services">
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9" r="2.2"></circle>
+              <circle cx="15.5" cy="7.5" r="2"></circle>
+              <circle cx="17.5" cy="13.5" r="1.8"></circle>
+              <path d="M9.8 18c-2.1 0-3.5-1.5-3.5-3.3 0-2 1.7-3.6 3.9-3.6s3.9 1.6 3.9 3.6c0 1.8-1.5 3.3-4.3 3.3Z">
+              </path>
+            </svg>
+            <span>Perawatan &amp; Grooming</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9" r="2.2"></circle>
+              <circle cx="15.5" cy="7.5" r="2"></circle>
+              <circle cx="17.5" cy="13.5" r="1.8"></circle>
+              <path d="M9.8 18c-2.1 0-3.5-1.5-3.5-3.3 0-2 1.7-3.6 3.9-3.6s3.9 1.6 3.9 3.6c0 1.8-1.5 3.3-4.3 3.3Z">
+              </path>
+            </svg>
+            <span>Pemesanan Hewan</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9" r="2.2"></circle>
+              <circle cx="15.5" cy="7.5" r="2"></circle>
+              <circle cx="17.5" cy="13.5" r="1.8"></circle>
+              <path d="M9.8 18c-2.1 0-3.5-1.5-3.5-3.3 0-2 1.7-3.6 3.9-3.6s3.9 1.6 3.9 3.6c0 1.8-1.5 3.3-4.3 3.3Z">
+              </path>
+            </svg>
+            <span>Pembayaran QRIS / VA</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="7.5" cy="9" r="2.2"></circle>
+              <circle cx="15.5" cy="7.5" r="2"></circle>
+              <circle cx="17.5" cy="13.5" r="1.8"></circle>
+              <path d="M9.8 18c-2.1 0-3.5-1.5-3.5-3.3 0-2 1.7-3.6 3.9-3.6s3.9 1.6 3.9 3.6c0 1.8-1.5 3.3-4.3 3.3Z">
+              </path>
+            </svg>
+            <span>Pengadaan Supplier (PO)</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 PetWorld — Tugas Kelompok RPL Universitas Telkom (Muhamad Haidar, Fajar Meilandri, Louis
+          Simon).</span>
+        <span>Sistem Informasi Manajemen PetShop &amp; Grooming</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop hidden no-print" id="cartBackdrop"></div>
+  <aside class="cart-drawer hidden no-print" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <button type="button" class="drawer-back-btn hidden" id="btnBackToCart"
+          aria-label="Kembali ke keranjang">&#8592;</button>
+        <div>
+          <h2 id="cartDrawerTitle">Keranjang Transaksi</h2>
+          <span class="drawer-sub" id="cartSummaryText">0 item dipilih</span>
+        </div>
+      </div>
+      <button type="button" class="icon-close" id="btnCloseCart" aria-label="Tutup keranjang">&times;</button>
+    </div>
+
+    <!-- Step 1: Isi Keranjang -->
+    <div class="drawer-step" id="cartStepItems">
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">Rp 0</span>
+          </div>
+          <div class="total-row">
+            <span>Biaya Layanan</span>
+            <span>Gratis</span>
+          </div>
+          <div class="total-row grand">
+            <span>Total Bayar</span>
+            <span id="cartGrandTotal">Rp 0</span>
+          </div>
+        </div>
+        <button type="button" class="btn-primary full-width" id="btnGoCheckout" disabled>Checkout</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Form Checkout & Pembayaran -->
+    <form id="checkoutForm" class="drawer-step hidden" novalidate>
+      <div class="drawer-body">
+        <div class="checkout-mini-summary">
+          <div>
+            <span class="mini-label">Ringkasan Pesanan</span>
+            <strong id="chkSummaryCount">0 item dipilih</strong>
+          </div>
+          <strong class="mini-total" id="chkSummaryTotal">Rp 0</strong>
+        </div>
+
+        <div class="checkout-form">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="chkName">Nama Pemesan</label>
+              <input type="text" id="chkName" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+              <label for="chkPhone">No. Telepon</label>
+              <input type="tel" id="chkPhone" placeholder="0812xxxx" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="chkAddress">Alamat Pemesan</label>
+            <input type="text" id="chkAddress" placeholder="Jalan, kota, atau catatan ambil di toko" required>
+          </div>
+          <div class="form-group">
+            <label for="chkMethod">Metode Bayar</label>
+            <select id="chkMethod">
+              <option value="QRIS Otomatis">QRIS Otomatis</option>
+              <option value="Virtual Account">Virtual Account (VA)</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="chkVaBankGroup">
+            <label for="chkVaBank">Pilih Bank Virtual Account</label>
+            <select id="chkVaBank">
+              <option value="BCA">BCA Virtual Account</option>
+              <option value="MANDIRI">Mandiri Virtual Account</option>
+              <option value="BRI">BRI Virtual Account (BRIVA)</option>
+              <option value="BNI">BNI Virtual Account</option>
+              <option value="PERMATA">Permata Virtual Account</option>
+              <option value="BSI">BSI Virtual Account</option>
+            </select>
+          </div>
+          <div class="checkout-expiry-note" id="chkExpiryNote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Batas waktu pembayaran <strong>1 jam</strong> setelah pesanan dibuat.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="submit" class="btn-primary full-width" id="btnCheckout">Buat QRIS &amp; Lanjut
+          Bayar</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="modal-backdrop hidden no-print" id="modalBackdrop">
+    <div class="modal-card" id="productModal">
+      <div class="modal-header">
+        <h2 id="pmTitle">Detail Produk</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="pmBody"></div>
+    </div>
+
+    <div class="modal-card hidden" id="authModal">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Masuk ke PetWorld</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm" class="stack-form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="email@petworld.id" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn-primary full-width">Masuk</button>
+        </form>
+        <div class="demo-auth-box">
+          <p class="demo-auth-title">Akun Demo Cepat (3 Aktor)</p>
+          <div class="demo-auth-btns demo-auth-btns-3">
+            <button type="button" class="btn-outline btn-sm" id="demoCustomerBtn">Pelanggan</button>
+            <button type="button" class="btn-outline btn-sm" id="demoAdminBtn">Admin</button>
+            <button type="button" class="btn-outline btn-sm" id="demoSupplierBtn">Supplier</button>
+          </div>
+          <p class="demo-hint">Pelanggan: pelanggan@petworld.id / 123456<br>Admin: admin@petworld.id /
+            admin123<br>Supplier: supplier@petworld.id / supplier123</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="petFormModal">
+      <div class="modal-header">
+        <h2 id="petFormTitle">Tambah Hewan Peliharaan</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="petForm" class="stack-form">
+          <input type="hidden" id="petEditId">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="petName">Nama Hewan</label>
+              <input type="text" id="petName" required>
+            </div>
+            <div class="form-group">
+              <label for="petSpecies">Jenis Hewan</label>
+              <select id="petSpecies">
+                <option value="Kucing">Kucing</option>
+                <option value="Anjing">Anjing</option>
+                <option value="Hamster">Hamster</option>
+                <option value="Ular">Ular</option>
+                <option value="Burung">Burung</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="petAge">Usia Hewan</label>
+              <input type="text" id="petAge" placeholder="Contoh: 1 tahun" required>
+            </div>
+            <div class="form-group">
+              <label for="petImage">URL Foto Hewan (Opsional)</label>
+              <input type="url" id="petImage" placeholder="https://contoh.com/foto-hewan.jpg">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width">Simpan Data Hewan</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="adminProductModal">
+      <div class="modal-header">
+        <h2 id="apModalTitle">Tambah Produk Baru</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminProductForm" class="stack-form">
+          <input type="hidden" id="apOriginalSku">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="apSku">SKU</label>
+              <input type="text" id="apSku" placeholder="PRD-016" required>
+            </div>
+            <div class="form-group">
+              <label for="apAnimal">Jenis Hewan</label>
+              <select id="apAnimal">
+                <option value="Kucing">Kucing</option>
+                <option value="Anjing">Anjing</option>
+                <option value="Hamster">Hamster</option>
+                <option value="Ular">Ular</option>
+                <option value="Burung">Burung</option>
+                <option value="Kucing & Anjing">Kucing &amp; Anjing</option>
+                <option value="Semua Hewan">Semua Hewan</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apName">Nama Produk</label>
+            <input type="text" id="apName" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="apCategory">Kategori</label>
+              <select id="apCategory"></select>
+            </div>
+            <div class="form-group">
+              <label for="apWeight">Berat Produk</label>
+              <input type="text" id="apWeight" placeholder="Contoh: 2 kg / 250 ml" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="apPrice">Harga (Rp)</label>
+              <input type="number" id="apPrice" min="1000" step="500" required>
+            </div>
+            <div class="form-group">
+              <label for="apStock">Stok</label>
+              <input type="number" id="apStock" min="0" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="apImage">URL Gambar Produk (Opsional)</label>
+            <input type="url" id="apImage" placeholder="https://contoh.com/gambar-produk.jpg">
+          </div>
+          <div class="form-group">
+            <label for="apDesc">Deskripsi Singkat</label>
+            <textarea id="apDesc" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Simpan Produk</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="adminAdoptModal">
+      <div class="modal-header">
+        <h2 id="aaModalTitle">Tambah Data Hewan</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminAdoptForm" class="stack-form">
+          <input type="hidden" id="aaOriginalId">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="aaId">ID Hewan</label>
+              <input type="text" id="aaId" placeholder="ADP-005" required>
+            </div>
+            <div class="form-group">
+              <label for="aaSpecies">Jenis Hewan</label>
+              <select id="aaSpecies">
+                <option value="Kucing">Kucing</option>
+                <option value="Anjing">Anjing</option>
+                <option value="Hamster">Hamster</option>
+                <option value="Ular">Ular</option>
+                <option value="Burung">Burung</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="aaName">Nama Hewan</label>
+              <input type="text" id="aaName" required>
+            </div>
+            <div class="form-group">
+              <label for="aaAge">Usia Hewan</label>
+              <input type="text" id="aaAge" placeholder="6 bulan" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="aaFee">Harga Hewan (Rp)</label>
+              <input type="number" id="aaFee" min="0" step="10000" required>
+            </div>
+            <div class="form-group">
+              <label for="aaImage">URL Foto Hewan (Opsional)</label>
+              <input type="url" id="aaImage" placeholder="https://contoh.com/foto-hewan.jpg">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width">Simpan Data Hewan</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="adminGroomModal">
+      <div class="modal-header">
+        <h2 id="agModalTitle">Tambah Layanan Grooming</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminGroomForm" class="stack-form">
+          <input type="hidden" id="agOriginalId">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="agId">ID Layanan</label>
+              <input type="text" id="agId" placeholder="GRM-05" required>
+            </div>
+            <div class="form-group">
+              <label for="agDuration">Durasi</label>
+              <input type="text" id="agDuration" placeholder="60 menit" required>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="agName">Jenis / Nama Layanan</label>
+              <input type="text" id="agName" required>
+            </div>
+            <div class="form-group">
+              <label for="agPrice">Harga (Rp)</label>
+              <input type="number" id="agPrice" min="10000" step="5000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="agItems">Rincian Layanan (pisahkan dengan enter)</label>
+            <textarea id="agItems" rows="4" placeholder="Mandi sampo premium&#10;Blow dry rapi&#10;Potong kuku"
+              required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Simpan Layanan</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="adminPoModal">
+      <div class="modal-header">
+        <h2>Buat Purchase Order (PO) ke Supplier</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminPoForm" class="stack-form">
+          <div class="form-group">
+            <label for="poSupplier">Pilih Supplier</label>
+            <select id="poSupplier" required></select>
+          </div>
+          <div class="form-group">
+            <label for="poProduct">Pilih Produk</label>
+            <select id="poProduct" required></select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="poQty">Jumlah Pesan (Qty)</label>
+              <input type="number" id="poQty" min="1" value="10" required>
+            </div>
+            <div class="form-group">
+              <label for="poSupplyDate">Target Tgl. Suplai</label>
+              <input type="date" id="poSupplyDate" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width">Kirim PO ke Supplier</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="adminInspectModal">
+      <div class="modal-header">
+        <h2>Periksa Kelayakan Barang</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead" id="inspectPoLabel"></p>
+        <form id="adminInspectForm" class="stack-form">
+          <input type="hidden" id="inspectPoId">
+          <div class="form-group">
+            <label for="inspectResult">Status Kelayakan Barang</label>
+            <select id="inspectResult" required>
+              <option value="Layak">Layak — Tambahkan stok ke inventori</option>
+              <option value="Tidak Layak">Tidak Layak — Tolak &amp; jangan tambah stok</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inspectNote">Catatan Pemeriksaan</label>
+            <textarea id="inspectNote" rows="3"
+              placeholder="Kemasan utuh, tanggal kedaluwarsa aman / rusak saat kirim..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Simpan Hasil Pemeriksaan</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="supplierShipModal">
+      <div class="modal-header">
+        <h2>Konfirmasi &amp; Info Pengiriman PO</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead" id="shipPoLabel"></p>
+        <form id="supplierShipForm" class="stack-form">
+          <input type="hidden" id="shipPoId">
+          <div class="form-group">
+            <label for="shipTracking">No. Resi / Kurir</label>
+            <input type="text" id="shipTracking" placeholder="Contoh: JNE-PW-992104" required>
+          </div>
+          <div class="form-group">
+            <label for="shipEta">Estimasi Tiba</label>
+            <input type="date" id="shipEta" required>
+          </div>
+          <button type="submit" class="btn-primary full-width">Konfirmasi Pengiriman</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-card hidden" id="proofModal">
+      <div class="modal-header">
+        <h2 id="proofModalTitle">Bukti Pembayaran</h2>
+        <button type="button" class="icon-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="proofModalBody"></div>
+    </div>
+  </div>
+
+  <div class="payment-backdrop hidden no-print" id="paymentBackdrop">
+    <div class="payment-modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="payModalTitle">Menunggu Pembayaran</h2>
+          <span class="drawer-sub" id="payModalSubtitle">INV-PW-001</span>
+        </div>
+        <button type="button" class="icon-close" id="btnClosePaymentModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="payment-body" id="paymentModalBody"></div>
+    </div>
+  </div>
+
+  <div class="receipt-backdrop hidden" id="receiptBackdrop">
+    <div class="receipt-card" id="printableReceipt">
+      <div id="receiptContent"></div>
+      <div class="receipt-actions no-print">
+        <button type="button" class="btn-primary" id="btnPrintReceipt">Cetak Struk</button>
+        <button type="button" class="btn-outline" id="btnCloseReceipt">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-print-area" id="reportPrintArea"></div>
+
+  <div class="toast-container no-print" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="payment.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
