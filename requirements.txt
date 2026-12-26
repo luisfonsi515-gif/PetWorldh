@@ -1,0 +1,2 @@
+# PetWorld server menggunakan Python standard library (http.server + sqlite3).
+# Tidak ada package eksternal yang perlu di-install.
